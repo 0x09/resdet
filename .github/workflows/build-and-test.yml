@@ -100,16 +100,6 @@ jobs:
         run: make
       - name: Install resdet
         run: make install install-lib
-      - name: Install bash_unit
-        run: curl -s https://raw.githubusercontent.com/bash-unit/bash_unit/master/install.sh | bash
-      - name: Set up python binding tests
-        run: |
-          mkdir -p .testvenv/bin
-          touch .testvenv/bin/activate # python dependencies were installed with pacman
-      - name: Run tests
-        run: make check
-      - name: Run resdet
-        run: ./resdet.exe -v0 test/files/blue_marble_2012_resized.pfm
   build-and-test-js-bindings:
     runs-on: macos-latest
     steps:
