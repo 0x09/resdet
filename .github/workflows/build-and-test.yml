@@ -119,6 +119,7 @@ jobs:
         run: |
           brew update
           brew install emscripten
+          npm install -g typescript
       - name: Configure resdet
         run: ./configure --cc=emcc --ar=emar --disable-everything --omit-pgm-reader --omit-pfm-reader --omit-y4m-reader
       - name: Build resdet.mjs
