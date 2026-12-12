@@ -111,6 +111,9 @@ RESDET_API RDError resdet_analyze_image(RDAnalysis* analysis, const float* image
 	if(!(analysis && image))
 		return RDEPARAM;
 
+	if(analysis->nimages == SIZE_MAX)
+		return RDERRNO(ERANGE);
+
 	size_t width = analysis->width, height = analysis->height;
 
 	for(rdint_index i = 0; i < width*height; i++) {
