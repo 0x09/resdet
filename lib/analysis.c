@@ -111,30 +111,27 @@ RESDET_API RDError resdet_analyze_image(RDAnalysis* analysis, const float* image
 	if(!(analysis && image))
 		return RDEPARAM;
 
-	RDError ret = RDEOK;
 	size_t width = analysis->width, height = analysis->height;
 
 	for(rdint_index i = 0; i < width*height; i++) {
-		if(!isfinite(image[i])) {
-			ret = RDEINVAL;
-			goto end;
-		}
+		if(!isfinite(image[i]))
+			return RDEINVAL;
 		analysis->f[i] = image[i];
 	}
 
 	resdet_transform(analysis->p);
 
+	RDError ret;
 	if(analysis->xresult &&
 	  (ret = ((RDetectFunc)analysis->method->func)(analysis->f,width,height,width,1,analysis->params.range,analysis->xresult,analysis->xbound,analysis->xbound+1)) != RDEOK)
-		goto end;
+		return ret;
 	if(analysis->yresult &&
 	  (ret = ((RDetectFunc)analysis->method->func)(analysis->f,height,width,1,width,analysis->params.range,analysis->yresult,analysis->ybound,analysis->ybound+1)) != RDEOK)
-		goto end;
+		return ret;
 
 	analysis->nimages++;
 
-end:
-	return ret;
+	return RDEOK;
 }
 
 static RDError generate_dimension_results(RDAnalysis* analysis, size_t length, rdint_index bounds[2], intermediate* result, RDResolution** res, size_t* count) {
